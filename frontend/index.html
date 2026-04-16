@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpenseSplit — Split Expenses With Friends</title>
+  <meta name="description" content="ExpenseSplit makes it easy to track shared expenses and settle debts with friends and groups." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <div class="logo-icon">💸</div>
+        Expense<span>Split</span>
+      </div>
+      <button class="btn btn-primary" id="newGroupBtn">
+        <span>＋</span> New Group
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main>
+    <div class="container">
+
+      <!-- Hero -->
+      <div class="page-hero">
+        <h1>Split smarter, settle faster</h1>
+        <p>Track shared expenses, calculate balances, and settle up with ease.</p>
+      </div>
+
+      <!-- Groups -->
+      <div class="section-header">
+        <h2 class="section-title">Your Groups</h2>
+        <span class="section-count" id="groupCount">0 groups</span>
+      </div>
+
+      <!-- Loading skeletons -->
+      <div class="groups-grid" id="skeletonGrid">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+
+      <!-- Groups grid -->
+      <div class="groups-grid" id="groupsGrid" style="display:none;"></div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <span class="empty-icon">🌐</span>
+        <h3>No groups yet</h3>
+        <p>Create your first group to start splitting expenses with friends.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Create Group Modal ── -->
+  <div class="modal-overlay" id="createGroupModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Create a Group</h2>
+        <button class="modal-close" id="closeModal" aria-label="Close">✕</button>
+      </div>
+
+      <form id="createGroupForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="groupName">Group Name</label>
+          <input
+            type="text"
+            id="groupName"
+            class="form-control"
+            placeholder="e.g. Goa Trip, Flat Mates, Office Gang…"
+            required
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Members <span style="color:var(--text-muted);font-weight:400;">(min 2)</span></label>
+          <div class="member-inputs" id="memberInputs">
+            <div class="member-input-row">
+              <input type="text" class="form-control member-input" placeholder="e.g. Rahul" autocomplete="off" />
+              <button type="button" class="btn btn-icon btn-danger remove-member" style="display:none;" aria-label="Remove member">✕</button>
+            </div>
+            <div class="member-input-row">
+              <input type="text" class="form-control member-input" placeholder="e.g. Priya" autocomplete="off" />
+              <button type="button" class="btn btn-icon btn-danger remove-member" style="display:none;" aria-label="Remove member">✕</button>
+            </div>
+          </div>
+          <button type="button" class="add-member-btn" id="addMemberBtn">＋ Add another member</button>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-lg" id="createGroupBtn">
+            Create Group
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Toast container ── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group — ExpenseSplit</title>
+  <meta name="description" content="View group expenses, balances, and settle up with your friends on ExpenseSplit." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Go to home">
+        <div class="logo-icon">💸</div>
+        Expense<span>Split</span>
+      </a>
+      <a href="index.html" class="back-btn">
+        ← Back to Groups
+      </a>
+    </div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main>
+    <div class="container">
+
+      <!-- Group Banner Skeleton -->
+      <div class="skeleton skeleton-card" id="bannerSkeleton" style="height:100px; margin-bottom:24px;"></div>
+
+      <!-- Group Banner -->
+      <div class="group-banner" id="groupBanner" style="display:none;">
+        <div class="group-banner-icon" id="bannerIcon">👥</div>
+        <div class="group-banner-info">
+          <h2 id="bannerName">Loading…</h2>
+          <p id="bannerMeta"></p>
+        </div>
+        <div class="group-banner-actions">
+          <button class="btn btn-primary" id="addExpenseBtn">＋ Add Expense</button>
+          <button class="btn btn-danger btn-sm" id="deleteGroupBtn" title="Delete this group">🗑 Delete</button>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar" id="statsBar" style="display:none;">
+        <div class="stat-pill">💰 Total: <strong id="statTotal">₹0.00</strong></div>
+        <div class="stat-pill">📋 Expenses: <strong id="statCount">0</strong></div>
+        <div class="stat-pill">✅ Settled: <strong id="statSettled">0</strong></div>
+      </div>
+
+      <!-- Detail Grid -->
+      <div class="group-detail-grid">
+
+        <!-- Left: Expenses -->
+        <div>
+          <div class="section-header">
+            <h3 class="section-title">Expenses</h3>
+          </div>
+
+          <!-- Loading -->
+          <div id="expensesSkeleton">
+            <div class="skeleton skeleton-row"></div>
+            <div class="skeleton skeleton-row"></div>
+            <div class="skeleton skeleton-row"></div>
+          </div>
+
+          <!-- List -->
+          <div id="expensesList" style="display:none;"></div>
+
+          <!-- Empty -->
+          <div class="empty-state" id="expensesEmpty" style="display:none;">
+            <span class="empty-icon">🧾</span>
+            <h3>No expenses yet</h3>
+            <p>Add the first expense to start tracking.</p>
+          </div>
+        </div>
+
+        <!-- Right: Sidebar -->
+        <div class="sidebar">
+
+          <!-- Members -->
+          <div class="card" id="membersPanel" style="display:none;">
+            <div class="panel-title">Members</div>
+            <div class="member-list" id="memberList"></div>
+          </div>
+
+          <!-- Balances -->
+          <div class="card" id="balancesPanel" style="display:none;">
+            <div class="panel-title">Who Owes Whom</div>
+            <div id="balancesList"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Add Expense Modal ── -->
+  <div class="modal-overlay" id="addExpenseModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="expenseModalTitle">Add Expense</h2>
+        <button class="modal-close" id="closeExpenseModal" aria-label="Close">✕</button>
+      </div>
+
+      <form id="addExpenseForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="expenseTitle">Title</label>
+          <input
+            type="text"
+            id="expenseTitle"
+            class="form-control"
+            placeholder="e.g. Dinner, Auto, Hotel…"
+            required
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="expenseAmount">Amount (₹)</label>
+          <input
+            type="number"
+            id="expenseAmount"
+            class="form-control"
+            placeholder="0.00"
+            min="0.01"
+            step="0.01"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="expensePaidBy">Paid By</label>
+          <select id="expensePaidBy" class="form-control" required>
+            <option value="">— Select member —</option>
+          </select>
+        </div>
+
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:-6px; margin-bottom:4px;">
+          Split equally among all group members.
+        </p>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelExpenseModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-lg" id="submitExpenseBtn">
+            Add Expense
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Toast container ── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="group.js"></script>
+</body>
+</html>
